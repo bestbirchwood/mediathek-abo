@@ -43,7 +43,8 @@ check("Zustand lesbar", req("GET", "/api/zustand")[0] == 200)
 
 check("Formular-Anfrage ohne JSON abgelehnt", req("POST", "/api/jetzt", "{}", {"Content-Type": "text/plain"})[0] == 403)
 check("Fremde Webseite abgelehnt", req("POST", "/api/jetzt", {}, {**JS, "Origin": "https://boese.example"})[0] == 403)
-check("Zu große Anfrage abgelehnt", req("POST", "/api/wuensche_import", "x" * (abo.MAX_BODY + 1), JS)[0] == 413)
+# Nur die Größe ankündigen: der Dienst lehnt ab, bevor er liest (ein echter großer Body würde die Verbindung abbrechen)
+check("Zu große Anfrage abgelehnt", req("POST", "/api/wuensche_import", "{}", {**JS, "Content-Length": str(abo.MAX_BODY + 1)})[0] == 413)
 
 # Downloads nur aus eigenen Suchergebnissen: eine Adresse aus dem Browser wird nie geladen
 s, _, b = req("POST", "/api/laden", {"item": {"id": "x1", "url": "http://169.254.169.254/geheim", "titel": "t"}, "ziel": "film"}, JS)
