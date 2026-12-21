@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mediathek-Abo</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c2352b'/><path d='M12 9v14l11-7z' fill='white'/></svg>">
+<style>
+:root{color-scheme:dark;--bg:#121417;--ink:#eef0f4;--muted:#a7adba;--line:#2c3038;--hover:#1c1f25;--field:#0d0f12;
+--accent:#c2352b;--accent-ink:#fff;--ok:#4fd1c5;--warn:#ff8a80;--hint:#f2c46d;--focus:#8aa2ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:1.75rem;line-height:1.2;margin:0;letter-spacing:-.01em;font-weight:700}
+.sub{color:var(--muted);margin:6px 0 0}
+h2{font-size:1.125rem;margin:0 0 12px;font-weight:650}
+h3{font-size:1.0625rem;margin:0;font-weight:650}
+p{margin:0 0 12px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:44px}
+button:hover:not(:disabled){background:var(--hover);border-color:#3d424c}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.primary:hover:not(:disabled){background:#a92d24;border-color:#a92d24}
+button.danger{border-color:var(--warn);color:var(--warn)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.banner{border:1px solid var(--hint);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.banner .row{margin-top:6px}
+.card{border-top:1px solid var(--line);padding:20px 0}
+[id^="v-"]>.card:first-child,#abos>.card:first-child{border-top:0}
+.check{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:400}
+.sec{margin:0}
+.grid{display:block;margin-bottom:8px}
+.abo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+.abo>*{grid-column:1;min-width:0}.abo .acts{grid-column:2;grid-row:1 / span 4;margin:0}
+.chip{color:var(--muted)}
+.chip.on{color:var(--ok)}.chip.off{color:var(--warn)}
+.muted{color:var(--muted)}
+.last{color:var(--muted);margin:4px 0 0;padding-left:20px}
+.last li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px 16px;align-items:center}
+.form label{font-weight:550}
+.form small{display:block;color:var(--muted);font-weight:400;font-size:1rem}
+input,select,textarea{font:inherit;padding:8px 11px;border-radius:8px;border:1px solid #4a505c;background:var(--field);color:var(--ink);width:100%;max-width:520px;min-height:44px}
+input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px;min-height:0;margin:0}
+.info{grid-column:1/-1;color:var(--muted);margin:0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;border-top:0}
+.tbl{overflow-x:auto}
+td.neu{color:var(--hint);white-space:nowrap}td.alt{color:var(--muted);white-space:nowrap}
+code{font-size:.9375em;word-break:break-all;color:var(--muted)}
+.hist div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.hist div:first-child{border-top:0}.hist .muted{white-space:nowrap}.okc{color:var(--ok)}.errc{color:var(--warn)}
+.tabs{display:flex;gap:4px;margin-bottom:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg);padding-top:8px}
+.tabs button{white-space:nowrap;flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:8px 12px}
+.tabs button:hover:not(:disabled){background:transparent;color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.fbeschr{margin:6px 0 0;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbar input[type=search]{flex:1;min-width:200px;max-width:none}
+.srcs{display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--muted);margin-top:10px}
+.srcs label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
+h2+.res,.res:first-child{border-top:0}
+.frisch .res{border-top:0;padding:0}
+.res .t{font-weight:600;word-break:break-word}
+.res .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start}
+.srt{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 12px;margin-top:12px}
+.srt label{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.srt label.w2{grid-column:span 2}
+.srt input,.srt select{max-width:none}
+.wish{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.wish:first-child{border-top:0}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media (max-width:620px){main{padding:24px 16px 64px}.res,.abo{grid-template-columns:1fr}.res .acts,.abo .acts{justify-content:flex-start;grid-column:1;grid-row:auto}
+  .form{grid-template-columns:1fr;gap:4px}.form>label{margin-top:12px}.srt label.w2{grid-column:1/-1}}
+</style></head><body><main>
+<div class="head"><div><h1>Mediathek-Abo</h1><p class="sub" id="sub">Neue Folgen landen automatisch in Plex</p></div>
+  <div class="row"><button id="alle">Alle jetzt prüfen</button><button class="primary" id="neu">Neues Abo</button></div></div>
+<div class="banner" id="busy" role="status" hidden></div>
+<nav class="tabs" role="tablist" aria-label="Bereiche">
+  <button role="tab" data-v="suche" aria-selected="false">Suche</button>
+  <button role="tab" data-v="abos" aria-selected="true">Abos</button>
+  <button role="tab" data-v="frisch" aria-selected="false">Neue Filme <span id="frischn"></span></button>
+  <button role="tab" data-v="wunsch" aria-selected="false">Wunschliste</button>
+  <button role="tab" data-v="sort" aria-selected="false">Einsortieren <span id="sortn"></span></button>
+</nav>
+<div id="v-suche" hidden>
+  <section class="card sec">
+    <form class="sbar" id="sform"><input type="search" id="q" placeholder="Film oder Serie, z. B. Momo, Löwenzahn, Nosferatu" aria-label="Suchbegriff"><button class="primary">Suchen</button></form>
+    <div class="srcs" id="srcs"></div>
+  </section>
+  <div id="sres"></div>
+</div>
+<div id="v-abos">
+<div class="grid" id="abos"></div>
+<section class="card sec" id="editor" hidden></section>
+</div>
+<div id="v-sort" hidden>
+  <section class="card sec"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0 0 4px">Eingang</h2>
+    <p class="muted" style="margin:0">Was du selbst in die Ordner <code>Eingang/Filme</code> oder <code>Eingang/Serien</code> legst, zum Beispiel mit MeTube, erscheint hier. Titel prüfen und einsortieren, dann erkennt Plex es mit Cover und Beschreibung.</p></div>
+    <button id="sortneu">Aktualisieren</button></div></section>
+  <div id="sortlist"></div>
+</div>
+<div id="v-frisch" hidden>
+  <section class="card sec"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0 0 4px">Neu in den Mediatheken</h2>
+    <p class="muted" style="margin:0" id="frischinfo">Spielfilme der letzten 7 Tage aus ARD, ZDF, arte, 3sat und anderen Mediatheken, ohne Dokus, Reihenkrimis und Serien. Was du schon hast oder ausgeblendet hast, taucht nicht auf.</p></div>
+    <button id="frischneu">Jetzt aktualisieren</button></div>
+    <div class="row" style="margin-top:12px;gap:6px;flex-wrap:wrap">
+      <button class="primary" id="fmodus-neu">Neu (7 Tage)</button><button id="fmodus-alle">Alle verfügbaren</button>
+      <input type="search" id="fsuche" placeholder="Titel, Sender, Genre …" aria-label="In allen Filmen suchen" style="max-width:260px" hidden>
+      <select id="fsort" aria-label="Sortierung" style="width:auto" hidden><option value="neu">Neueste zuerst</option><option value="az">A–Z</option><option value="jahr">Erscheinungsjahr</option></select>
+    </div></section>
+  <div id="frischlist"></div>
+  <div id="allelist" hidden></div>
+</div>
+<div id="v-wunsch" hidden>
+  <section class="card sec"><h2>Neuer Wunsch</h2>
+    <p class="muted" style="margin-top:0">Was gerade nirgends legal zu haben ist, kommt hierher. Der Dienst sucht täglich in allen Quellen und lädt automatisch, sobald es auftaucht – Filme nach „Filme“, Serien werden als Abo angelegt.</p>
+    <form class="sbar" id="wform"><input type="search" id="wt" placeholder="Titel, z. B. Das Boot" aria-label="Titel"><select id="wtyp" aria-label="Art" style="width:auto"><option value="film">Film</option><option value="serie">Serie</option></select><input id="wj" type="number" placeholder="Jahr (optional)" aria-label="Jahr" style="width:150px"><button class="primary">Auf die Wunschliste</button></form>
+    <details style="margin-top:12px"><summary>Mehrere Filme auf einmal hinzufügen</summary>
+      <p class="muted">Eine Zeile pro Film: <code>Deutscher Titel | Originaltitel; weitere Titel | Jahr</code> – nur der erste Teil ist Pflicht.</p>
+      <label for="wimp" class="muted">Liste zum Importieren</label><textarea id="wimp" rows="8" style="max-width:none" placeholder="Die sieben Samurai | Seven Samurai; Shichinin no samurai | 1954"></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" id="wimpb">Importieren</button></div></details>
+  </section>
+  <section class="card sec"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Wunschliste</h2><button id="wjetzt">Jetzt überall suchen</button></div><div id="wlist"></div></section>
+</div>
+<section class="card sec"><h2>Einstellungen</h2><div class="form">
+  <label for="int">Prüfen alle<small>Stunden</small></label><input id="int" type="number" min="1" step="1">
+  <label for="frei">Pause, wenn weniger frei als<small>GB auf dem NAS</small></label><input id="frei" type="number" min="1" step="1">
+  <label for="wh">Wunschliste durchsuchen alle<small>Stunden</small></label><input id="wh" type="number" min="1" step="1">
+  <label for="omu">Originalton mit Untertiteln (OmU) erlauben nach<small>Tagen ohne deutsche/englische Fassung, 0 = nie</small></label><input id="omu" type="number" min="0" max="365" step="1">
+  <label for="nv">Umwandeln nur nachts<small>von … bis … Uhr (gleiche Zahl = jederzeit)</small></label><span class="row" style="gap:6px"><input id="nv" type="number" min="0" max="23" step="1" style="width:5em"> bis <input id="nb" type="number" min="0" max="23" step="1" style="width:5em"><span class="muted" id="nwarte"></span></span>
+  <label for="os">Ordner für Sendungen<small>im Medienordner</small></label><input id="os">
+  <label for="of">Ordner für Filme<small>im Medienordner</small></label><input id="of">
+  <span></span><span><button class="primary" id="saveSet">Speichern</button></span></div></section>
+<section class="card"><h2>Verlauf</h2><div class="hist" id="hist"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let Z=null, ED=null;
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}); const j=await r.json().catch(()=>({})); if(!r.ok){alert(j.error||'Fehler'); throw 0} return j}
+const zeit=v=>v?new Date(v.replace(' ','T')).toLocaleString('de-DE',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'–';
+const dauer=s=>s?Math.round(s/60)+' min':'';
+function render(z){
+  Z=z;
+  $('#sub').textContent='Neue Folgen landen automatisch in Plex.'+(z.platz?` Im Medienordner sind ${z.platz.frei_gb} GB frei.`:'');
+  const b=$('#busy'); const wq=z.warteschlange.length; b.hidden=!(z.busy||z.laden||wq);
+  b.innerHTML=[z.busy?esc(z.msg||'Läuft …'):'', z.laden?'Lädt: '+esc(z.laden):'', wq?`<b>In der Warteschlange: ${wq}</b>`+z.warteschlange.map(j=>`<div class="row"><span>${esc(j.item.titel)}</span><button data-wq="${esc(j.item.id)}" aria-label="„${esc(j.item.titel)}“ aus der Warteschlange nehmen">Entfernen</button></div>`).join(''):''].filter(Boolean).join('<br>');
+  document.querySelectorAll('[data-wq]').forEach(x=>x.onclick=()=>api('/api/warteschlange_entfernen',{id:x.dataset.wq}).then(render));
+  if(!$('#srcs').dataset.done){ $('#srcs').innerHTML=Object.entries(z.suchquellen).map(([k,t])=>`<label><input type="checkbox" value="${esc(k)}" checked> ${esc(t)}</label>`).join('')+'<label><input type="checkbox" id="de" checked> archive.org nur deutschsprachig</label>'; $('#srcs').dataset.done=1 }
+  $('#wlist').innerHTML=z.wuensche.length?z.wuensche.slice().reverse().map(w=>`<div class="wish"><div><b>${esc(w.text)}</b>${w.alias&&w.alias.length?` <span class="muted">(${esc(w.alias.join(', '))})</span>`:''} <span class="chip">${w.typ==='serie'?'Serie':'Film'}${w.jahr?', '+w.jahr:''}</span><br><span class="muted">${w.erfuellt?`<span class="okc">Gefunden am ${zeit(w.erfuellt.zeit)} in ${esc(w.erfuellt.quelle)}: ${esc(w.erfuellt.titel)}</span>`:'Noch nicht gefunden.'+(w.geprueft?' Zuletzt gesucht: '+zeit(w.geprueft)+'.':'')}</span></div><button data-wd="${esc(w.id)}" title="Entfernen">Entfernen</button></div>`).join(''):'<p class="muted">Noch keine Wünsche.</p>';
+  document.querySelectorAll('[data-wd]').forEach(x=>x.onclick=()=>api('/api/wunsch_loeschen',{id:x.dataset.wd}).then(render));
+  const F=z.frisch||{liste:[]}; $('#frischn').textContent=F.liste.length?`(${F.liste.length})`:'';
+  $('#frischinfo').dataset.stand=F.stand||'';
+  $('#frischlist').innerHTML=(F.fehler?`<section class="card"><p class="errc" style="margin:0">Letzte Abfrage fehlgeschlagen: ${esc(F.fehler)}</p></section>`:'')
+    +(F.liste.length?F.liste.map(karte).join('')
+    :`<section class="card"><p class="muted" style="margin:0">${F.stand?'Gerade keine neuen Spielfilme.':'Die erste Abfrage läuft und dauert etwa eine Minute.'}</p></section>`);
+  knoepfe($('#frischlist'));
+  $('#alle').disabled=!!z.busy;
+  $('#abos').innerHTML=z.abos.map(a=>{const q=z.quellen[a.quelle]; const zl=a.zuletzt;
+    return `<div class="card abo"><div class="row" style="justify-content:space-between"><h3>${esc(a.name)}</h3><span class="chip ${a.aktiv?'on':'off'}">${a.aktiv?'aktiv':'pausiert'}</span></div>
+    <span class="muted">${esc(q?q.titel:a.quelle+' (Quelle fehlt)')}, Ordner ${esc(a.basis||(a.ziel==='film'?z.einstellungen.ordner_filme:z.einstellungen.ordner_serien))}, ${a.anzahl} geladen${a.behalten?`, behält die neuesten ${a.behalten}`:''}</span>
+    <span class="muted">Zuletzt geprüft: ${zl?zeit(zl.zeit)+(zl.fehler?` – <span class="errc">${esc(zl.fehler)}</span>`:zl.neu!=null?` (${zl.neu} neu)`:''):'noch nie'}</span>
+    ${a.letzte.length?`<ul class="last">${a.letzte.map(x=>`<li title="${esc(x.titel)}">${esc(x.datum||'')} ${esc(x.titel)}</li>`).join('')}</ul>`:''}
+    <div class="row acts"><button data-j="${esc(a.id)}" ${z.busy?'disabled':''}>Jetzt prüfen</button><button data-e="${esc(a.id)}">Bearbeiten</button></div></div>`}).join('')
+    || '<div class="card muted">Noch keine Abos. Lege mit „Neues Abo“ eins an.</div>';
+  document.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>api('/api/jetzt',{id:x.dataset.j}).then(render));
+  document.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>edit(z.abos.find(a=>a.id===x.dataset.e)));
+  const e=z.einstellungen; if(!['int','frei','os','of','wh','omu','nv','nb','q','wt','wj'].includes(document.activeElement.id)){ $('#nv').value=e.nacht_von??1; $('#nb').value=e.nacht_bis??6; $('#int').value=e.intervall_h; $('#frei').value=e.min_frei_gb; $('#wh').value=e.wunsch_h||24; $('#omu').value=e.omu_tage??14; $('#os').value=e.ordner_serien; $('#of').value=e.ordner_filme; }
+  $('#nwarte').textContent=z.umwandeln?`${z.umwandeln} Datei(en) warten auf die Nacht`:''; $('#hist').innerHTML=z.verlauf.map(v=>`<div><span>${v.ok?'':'<span class="errc">Fehler: </span>'}${esc(v.text)}</span><span class="muted">${zeit(v.zeit)}</span></div>`).join('')||'<div class="muted">Noch nichts geladen.</div>';
+}
+function edit(a){
+  const neu=!a; const qs=Object.keys(Z.quellen);
+  ED=a?JSON.parse(JSON.stringify(a)):{name:'',quelle:qs[0],aktiv:true,ziel:Z.quellen[qs[0]].ziel,behalten:0,erstlauf:4,felder:{}};
+  drawEditor(neu); $('#editor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function drawEditor(neu){
+  const a=ED, q=Z.quellen[a.quelle]||{felder:[],info:''}, E=$('#editor'); E.hidden=false;
+  q.felder.forEach(f=>{ if(a.felder[f.key]==null && f.standard!=null) a.felder[f.key]=f.standard });
+  const feld=f=>{const v=a.felder[f.key]??''; const id='f_'+f.key;
+    if(f.typ==='auswahl') return `<select id="${id}">${f.optionen.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+    if(f.typ==='haken') return `<input type="checkbox" id="${id}" ${v==='1'?'checked':''}>`;
+    return `<input id="${id}" ${f.typ==='zahl'?'type="number" step="any"':''} value="${esc(v)}" placeholder="${esc(f.hilfe||'')}">`};
+  E.innerHTML=`<h2>${neu?'Neues Abo':'Abo bearbeiten'}</h2><div class="form">
+    <label for="e_name">Name<small>wird zum Ordnernamen</small></label><input id="e_name" value="${esc(a.name)}" placeholder="z. B. Die Sendung mit der Maus">
+    <label for="e_q">Quelle</label><select id="e_q">${Object.entries(Z.quellen).map(([k,v])=>`<option value="${esc(k)}" ${k===a.quelle?'selected':''}>${esc(v.titel)}</option>`).join('')}</select>
+    <p class="info">${esc(q.info)}</p>
+    ${q.felder.map(f=>`<label for="f_${f.key}">${esc(f.label)}${f.pflicht?' *':''}${f.hilfe&&f.typ!=='zahl'?'':''}</label>${feld(f)}`).join('')}
+    <label for="e_ziel">Ablage in Plex</label><select id="e_ziel"><option value="ordner" ${a.ziel!=='film'?'selected':''}>Sendung: ${esc(Z.einstellungen.ordner_serien)}/Name/Datum – Titel</option><option value="film" ${a.ziel==='film'?'selected':''}>Film: ${esc(Z.einstellungen.ordner_filme)}/Titel (Jahr)</option></select>
+    <label for="e_basis">Ordner im Medienordner<small>leer = ${esc(a.ziel==='film'?Z.einstellungen.ordner_filme:Z.einstellungen.ordner_serien)}, z. B. Kinder</small></label><input id="e_basis" value="${esc(a.basis||'')}" placeholder="${esc(a.ziel==='film'?Z.einstellungen.ordner_filme:Z.einstellungen.ordner_serien)}">
+    <label for="e_beh">Behalten<small>nur die neuesten, 0 = alle</small></label><input id="e_beh" type="number" min="0" value="${a.behalten||0}">
+    <label for="e_erst">Beim ersten Mal höchstens<small>Folgen, ältere werden übersprungen</small></label><input id="e_erst" type="number" min="0" value="${a.erstlauf??4}">
+    <span style="font-weight:550">Automatisch prüfen</span><label class="check"><input id="e_akt" type="checkbox" ${a.aktiv?'checked':''}> Neue Folgen selbst laden</label>
+    <span></span><span class="row"><button id="e_vor">Vorschau</button><button class="primary" id="e_save">Speichern</button><button id="e_ab">Abbrechen</button>
+      ${neu?'':'<button class="danger" id="e_del">Löschen</button><span id="e_delc" hidden><button class="danger" id="e_dely">Abo wirklich löschen</button> <span class="muted">Geladene Dateien bleiben.</span></span>'}</span>
+  </div><div id="e_prev" class="tbl" style="margin-top:14px"></div>`;
+  $('#e_q').onchange=()=>{collect(); a.quelle=$('#e_q').value; a.felder={}; a.ziel=Z.quellen[a.quelle].ziel; drawEditor(neu)};
+  $('#e_ab').onclick=()=>{E.hidden=true; ED=null};
+  $('#e_vor').onclick=async()=>{collect(); const p=$('#e_prev'); p.innerHTML='<p class="muted">Suche …</p>';
+    try{const r=await api('/api/vorschau',{abo:a}); p.innerHTML=r.items.length?`<table><tr><th>Datum</th><th>Titel</th><th>Länge</th><th></th></tr>${r.items.map(i=>`<tr><td>${esc(i.datum||'')}</td><td>${esc(i.titel)}<br><code>${esc(i.datei)}</code></td><td>${dauer(i.dauer)}</td><td class="${i.neu?'neu':'alt'}">${i.neu?'neu':'schon da'}</td></tr>`).join('')}</table>`:'<p class="muted">Nichts gefunden. Stimmt der Name der Sendung genau?</p>'}catch(e){p.innerHTML=''}};
+  $('#e_save').onclick=async()=>{collect(); const miss=q.felder.filter(f=>f.pflicht&&!a.felder[f.key]); if(!a.name||miss.length) return alert('Bitte Name'+(miss.length?' und '+miss.map(f=>f.label).join(', '):'')+' ausfüllen.');
+    render(await api('/api/abo',{abo:a})); E.hidden=true; ED=null};
+  if(!neu){ $('#e_del').onclick=()=>{$('#e_del').hidden=true; $('#e_delc').hidden=false}; $('#e_dely').onclick=async()=>{render(await api('/api/loeschen',{id:a.id})); E.hidden=true; ED=null} }
+}
+function collect(){const a=ED, q=Z.quellen[a.quelle];
+  a.name=$('#e_name').value.trim(); a.ziel=$('#e_ziel').value; a.basis=$('#e_basis').value.trim(); a.behalten=+$('#e_beh').value||0; a.erstlauf=+$('#e_erst').value||0; a.aktiv=$('#e_akt').checked;
+  q.felder.forEach(f=>{const el=$('#f_'+f.key); a.felder[f.key]=f.typ==='haken'?(el.checked?'1':'0'):el.value.trim()})}
+function view(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v)); ['suche','abos','frisch','wunsch','sort'].forEach(k=>$('#v-'+k).hidden=k!==v); $('#neu').hidden=v!=='abos'; if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); if(v==='sort') ladeEingang()}
+let EIN=[]; const LETZTE={};
+async function ladeEingang(){ try{ const r=await (await fetch('/api/eingang')).json(); zeigeEingang(r.dateien) }catch(e){} }
+function zeigeEingang(d){
+  EIN=d; $('#sortn').textContent=d.length?'('+d.length+')':'';
+  const L=$('#sortlist');
+  if(!d.length){ L.innerHTML='<section class="card"><p class="muted" style="margin:0">Der Eingang ist leer.</p></section>'; return }
+  L.innerHTML=d.map((f,i)=>{ if(f.typ==='serie'&&!f.folge&&LETZTE[f.serie]) f.folge=LETZTE[f.serie]+1;
+    return `<section class="card sec" data-i="${i}"><div class="row" style="justify-content:space-between"><div style="min-width:0"><b style="word-break:break-word">${esc(f.name)}</b><br><span class="muted">${f.mb} MB${f.ordner?', Kanal: '+esc(f.ordner):''}</span></div>
+      <select class="typ" aria-label="Art" style="width:auto"><option value="film" ${f.typ==='film'?'selected':''}>Film</option><option value="serie" ${f.typ==='serie'?'selected':''}>Serienfolge</option></select></div>
+      <div class="srt">${f.typ==='film'
+        ?`<label class="w2">Filmtitel<input class="titel" value="${esc(f.titel||'')}"></label><label>Jahr<input class="jahr" type="number" value="${f.jahr||''}" placeholder="z. B. 1922"></label>`
+        :`<label class="w2">Serie<input class="serie" value="${esc(f.serie||'')}"></label><label>Jahr der Serie<input class="jahr" type="number" value="${f.jahr||''}" placeholder="optional"></label><label>Staffel<input class="staffel" type="number" min="0" value="${f.staffel||1}"></label><label>Folge<input class="folge" type="number" min="1" value="${f.folge||''}"></label><label class="w2">Folgentitel<input class="ftitel" value="${esc(f.folgentitel||'')}" placeholder="optional"></label>`}</div>
+      <div class="row" style="margin-top:10px"><button class="primary go">Einsortieren</button><button class="danger del">Löschen</button><span class="delc" hidden><button class="danger dely">Datei wirklich löschen</button></span><span class="muted ziel"></span></div></section>`}).join('');
+  L.querySelectorAll('section[data-i]').forEach(sec=>{ const f=EIN[+sec.dataset.i], q=c=>sec.querySelector(c);
+    q('.typ').onchange=()=>{ if(q('.titel')) f.titel=q('.titel').value; if(q('.serie')){f.serie=q('.serie').value; f.staffel=+q('.staffel').value||1; f.folge=+q('.folge').value||null; f.folgentitel=q('.ftitel').value} f.jahr=+q('.jahr').value||null; f.typ=q('.typ').value; if(f.typ==='serie'&&!f.serie) f.serie=f.titel; if(f.typ==='film'&&!f.titel) f.titel=f.serie; zeigeEingang(EIN)};
+    q('.del').onclick=()=>{q('.del').hidden=true; q('.delc').hidden=false};
+    q('.dely').onclick=async()=>{ const r=await api('/api/eingang_loeschen',{datei:f.datei}); zeigeEingang(r.dateien) };
+    q('.go').onclick=async()=>{ const b={datei:f.datei,typ:f.typ,jahr:q('.jahr').value};
+      if(f.typ==='film'){b.titel=q('.titel').value} else {b.serie=q('.serie').value; b.staffel=q('.staffel').value; b.folge=q('.folge').value; b.folgentitel=q('.ftitel').value}
+      q('.go').disabled=true;
+      try{ const r=await api('/api/einsortieren',b); if(f.typ==='serie') LETZTE[b.serie]=+b.folge; zeigeEingang(r.dateien); tick() }catch(e){ q('.go').disabled=false } };
+  });
+}
+$('#sortneu').onclick=ladeEingang;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+let LAST=[];
+$('#sform').onsubmit=async e=>{e.preventDefault(); const text=$('#q').value.trim(); if(text.length<2) return;
+  const qs=[...document.querySelectorAll('#srcs input[value]')].filter(x=>x.checked).map(x=>x.value);
+  $('#sres').innerHTML='<section class="card"><p class="muted" style="margin:0">Suche in '+qs.length+' Quellen …</p></section>';
+  try{const r=await api('/api/suche',{text,quellen:qs,deutsch:$('#de').checked,anzahl:12}); LAST=[];
+    const total=Object.values(r.ergebnisse).reduce((n,x)=>n+x.items.length,0);
+    $('#sres').innerHTML=Object.entries(r.ergebnisse).map(([k,g])=>`<section class="card sec"><h2>${esc(g.titel)}: ${g.items.length} Treffer</h2>${g.fehler?`<p class="errc">Quelle nicht erreichbar: ${esc(g.fehler)}</p>`:''}${g.items.map(it=>{const i=LAST.push(it)-1; const film=(it.dauer||0)>=3600;
+      return `<div class="res"><div><div class="t">${esc(it.titel)}</div><div class="muted">${[it.serie,it.info,it.datum,dauer(it.dauer)].filter(Boolean).map(esc).join(', ')}</div></div>
+      <div class="acts"><button data-l="${i}" data-z="${film?'film':'ordner'}">Einmal laden${film?' (als Film)':''}</button>${it.vorschlag&&!film?`<button data-a="${i}">„${esc(it.vorschlag.name)}“ abonnieren</button>`:''}</div></div>`}).join('')||'<p class="muted">Nichts gefunden.</p>'}</section>`).join('')
+      + (total?'':`<section class="card"><p style="margin:0">Gerade nirgends zu finden. <button id="towish">„${esc(text)}“ auf die Wunschliste</button></p></section>`);
+    document.querySelectorAll('[data-l]').forEach(x=>x.onclick=async()=>{x.disabled=true; try{render(await api('/api/laden',{item:LAST[+x.dataset.l],ziel:x.dataset.z})); x.textContent='In der Warteschlange'}catch(e){x.disabled=false}});
+    document.querySelectorAll('[data-a]').forEach(x=>x.onclick=async()=>{x.disabled=true; try{render(await api('/api/abonnieren',{vorschlag:LAST[+x.dataset.a].vorschlag})); x.textContent='Abonniert'}catch(e){x.disabled=false}});
+    const tw=$('#towish'); if(tw) tw.onclick=async()=>{render(await api('/api/wunsch',{text,typ:'film'})); view('wunsch')};
+  }catch(e){$('#sres').innerHTML=''}};
+$('#wform').onsubmit=async e=>{e.preventDefault(); const text=$('#wt').value.trim(); if(text.length<2) return; render(await api('/api/wunsch',{text,typ:$('#wtyp').value,jahr:$('#wj').value})); $('#wt').value=''; $('#wj').value=''};
+$('#wimpb').onclick=async()=>{const z=$('#wimp').value; if(!z.trim()) return; render(await api('/api/wuensche_import',{zeilen:z})); $('#wimp').value=''};
+$('#wjetzt').onclick=()=>api('/api/wuensche_jetzt',{}).then(render);
+let FMODUS='neu', ALLEF=null, ZEIG=60;
+function karte(it){return `<section class="card sec frisch"><div class="res"><div><div class="t">${esc(it.titel)}${it.jahr?` <span class="muted">(${it.jahr})</span>`:''}${it.fassung==='omu'?'<span class="chip">, Originalton mit Untertiteln</span>':it.fassung==='en'?'<span class="chip">, auf Englisch</span>':''}</div>
+      <div class="muted">${[it.sender,it.serie!==it.titel?it.serie:'',dauer(it.dauer),'seit '+it.datum.split('-').reverse().join('.')].filter(Boolean).map(esc).join(', ')}</div>
+      ${it.beschreibung?`<p class="fbeschr">${esc(it.beschreibung)}</p>`:''}</div>
+      <div class="acts"><button class="primary" data-fl="${esc(it.id)}">Laden</button><button data-fa="${esc(it.id)}">Ausblenden</button></div></div></section>`}
+function knoepfe(box){
+  box.querySelectorAll('[data-fl]').forEach(x=>x.onclick=async()=>{x.disabled=true; try{render(await api('/api/frisch_laden',{id:x.dataset.fl})); x.closest('.frisch').remove(); if(ALLEF) ALLEF.liste=ALLEF.liste.filter(i=>i.id!==x.dataset.fl)}catch(e){x.disabled=false}});
+  box.querySelectorAll('[data-fa]').forEach(x=>x.onclick=async()=>{x.disabled=true; try{render(await api('/api/frisch_aus',{id:x.dataset.fa})); x.closest('.frisch').remove(); if(ALLEF) ALLEF.liste=ALLEF.liste.filter(i=>i.id!==x.dataset.fa)}catch(e){x.disabled=false}});
+}
+function zeigeAlle(){
+  const box=$('#allelist'); if(!ALLEF){box.innerHTML='<section class="card"><p class="muted" style="margin:0">Lade …</p></section>'; return}
+  const q=$('#fsuche').value.trim().toLowerCase(), so=$('#fsort').value;
+  let l=ALLEF.liste.filter(i=>!q||[i.titel,i.sender,i.serie,i.beschreibung].join(' ').toLowerCase().includes(q));
+  l=l.slice().sort(so==='az'?(a,b)=>a.titel.localeCompare(b.titel,'de'):so==='jahr'?(a,b)=>(b.jahr||0)-(a.jahr||0):(a,b)=>b.datum.localeCompare(a.datum));
+  const kopf=`<section class="card"><p class="muted" style="margin:0">${ALLEF.stand?`${l.length} von ${ALLEF.liste.length} Spielfilmen. Stand: ${new Date(ALLEF.stand*1000).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} Uhr, wird täglich erneuert.`:''}${ALLEF.laeuft?' Wird gerade aktualisiert …':''}${!ALLEF.stand&&!ALLEF.laeuft?'Noch nicht geladen. Das Laden dauert 1 bis 2 Minuten. <button id="allejetzt">Jetzt alle laden</button>':''}</p></section>`;
+  box.innerHTML=kopf+l.slice(0,ZEIG).map(karte).join('')+(l.length>ZEIG?`<section class="card"><button id="mehr">${Math.min(60,l.length-ZEIG)} weitere anzeigen</button></section>`:'');
+  knoepfe(box);
+  const m=$('#mehr'); if(m) m.onclick=()=>{ZEIG+=60; zeigeAlle()};
+  const aj=$('#allejetzt'); if(aj) aj.onclick=async()=>{aj.disabled=true; await fetch('/api/alle_jetzt',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}); setTimeout(ladeAlle,5000)};
+}
+async function ladeAlle(){ try{ALLEF=await (await fetch('/api/frisch_alle')).json(); zeigeAlle(); if(ALLEF.laeuft) setTimeout(ladeAlle,10000)}catch(e){} }
+function fmodus(m){FMODUS=m; $('#fmodus-neu').className=m==='neu'?'primary':''; $('#fmodus-alle').className=m==='alle'?'primary':'';
+  $('#frischlist').hidden=m!=='neu'; $('#allelist').hidden=m!=='alle'; $('#fsuche').hidden=$('#fsort').hidden=m!=='alle';
+  if(m==='alle'){ZEIG=60; ALLEF?zeigeAlle():ladeAlle()}}
+$('#fmodus-neu').onclick=()=>fmodus('neu'); $('#fmodus-alle').onclick=()=>fmodus('alle');
+$('#fsuche').oninput=()=>{ZEIG=60; zeigeAlle()}; $('#fsort').onchange=()=>{ZEIG=60; zeigeAlle()};
+$('#frischneu').onclick=async()=>{ if(FMODUS==='alle'){ await fetch('/api/alle_jetzt',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}); setTimeout(ladeAlle,3000); return }
+  await api('/api/frisch_jetzt',{}); $('#frischlist').insertAdjacentHTML('afterbegin','<section class="card"><p class="muted" style="margin:0">Wird aktualisiert … dauert etwa eine Minute.</p></section>')};
+view(['suche','abos','frisch','wunsch','sort'].includes(location.hash.slice(1))?location.hash.slice(1):'abos'); ladeEingang();
+$('#neu').onclick=()=>edit(null);
+$('#alle').onclick=()=>api('/api/jetzt',{}).then(render);
+$('#saveSet').onclick=()=>api('/api/einstellungen',{intervall_h:+$('#int').value,min_frei_gb:+$('#frei').value,wunsch_h:+$('#wh').value,omu_tage:$('#omu').value,nacht_von:$('#nv').value,nacht_bis:$('#nb').value,ordner_serien:$('#os').value,ordner_filme:$('#of').value}).then(render);
+async function tick(){try{render(await (await fetch('/api/zustand')).json())}catch(e){}}
+tick(); setInterval(()=>{ if(!ED) tick() },6000);
+</script></body></html>
