@@ -1,0 +1,21 @@
+# Mediathek-Abo. Das fertige Abbild kommt von GitHub (ghcr.io), gebaut wird nichts.
+# Aktualisieren: docker compose pull && docker compose up -d
+services:
+  mediathek-abo:
+    image: ghcr.io/bestbirchwood/mediathek-abo:1   # 1 = neueste 1.x-Version, ohne Brüche
+    container_name: mediathek-abo
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8097}:8097"
+    env_file: .env
+    environment:
+      - PORT=8097                      # im Container immer 8097, außen gilt PORT aus .env
+      - TZ=${TZ:-Europe/Berlin}
+    volumes:
+      - ${MEDIEN_ORDNER:?Bitte MEDIEN_ORDNER in .env eintragen}:/nas
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

@@ -1,0 +1,6 @@
+# Nur zum Entwickeln: baut das Abbild aus dem lokalen Code statt es von GitHub zu laden.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+services:
+  mediathek-abo:
+    image: mediathek-abo:dev
+    build: .
