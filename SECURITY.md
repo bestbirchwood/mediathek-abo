@@ -29,4 +29,4 @@ Bitte keine öffentlichen Issues für Sicherheitsprobleme. Melde sie über „Re
 ## Bekannte Grenzen
 
 - Kein HTTPS im Heimnetz
-- Kein automatischer Scan des Basis-Abbilds und von ffmpeg
+- Dependabot prüft Actions und das Basis-Abbild. ffmpeg kommt aus Debian und wird nur beim Neubau des Abbilds aktualisiert.
