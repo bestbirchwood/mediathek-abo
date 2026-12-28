@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.source="https://github.com/bestbirchwood/mediathek-abo" \
       org.opencontainers.image.description="Lädt neue Folgen abonnierter Sendungen aus den Mediatheken automatisch nach Plex" \
       org.opencontainers.image.licenses="MIT"
